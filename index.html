@@ -1,83 +1,92 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
-    <title>PT Sales Nusantara</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeknoUtama | Solusi Industri Masa Depan</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>PT Sales Nusantara</h1>
-    </header>
-
-    <nav>
-        <a href="#home" onclick="navigate(event,'home')" id="nav-home">Home</a>
-        <a href="#produk" onclick="navigate(event,'produk')" id="nav-produk">Produk</a>
-        <a href="#kontak" onclick="navigate(event,'kontak')" id="nav-kontak">Kontak</a>
-        <a href="#login" onclick="navigate(event,'login')" id="nav-login">Login</a>
+    <nav class="navbar">
+        <div class="logo">Tekno<span>Utama</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#contact">Kontak</a></li>
+            <li><a href="#" class="btn-login" onclick="openModal()">Login</a></li>
+        </ul>
     </nav>
 
-    <!-- HOME -->
-    <section id="home" class="page">
-        <h2>Selamat Datang</h2>
-        <p>Website perusahaan sales modern.</p>
-    </section>
-
-    <!-- PRODUK -->
-    <section id="produk" class="page">
-        <h2>Produk</h2>
-
-        <input type="text" id="search" placeholder="Cari produk...">
-
-        <div class="produk-container">
-
-            <div class="produk">
-                <img src="https://via.placeholder.com/200">
-                <h3>Produk A</h3>
-                <p>Rp 50.000</p>
-                <button onclick="addToCart('Produk A',50000)">Tambah</button>
-            </div>
-
-            <div class="produk">
-                <img src="https://via.placeholder.com/200">
-                <h3>Produk B</h3>
-                <p>Rp 75.000</p>
-                <button onclick="addToCart('Produk B',75000)">Tambah</button>
-            </div>
-
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Inovasi Tanpa Batas untuk Industri Anda</h1>
+            <p>Kami menyediakan solusi teknis terintegrasi untuk efisiensi maksimal.</p>
+            <a href="#services" class="btn-main">Pelajari Lebih Lanjut</a>
         </div>
+    </header>
 
-        <h3>Keranjang</h3>
-        <ul id="cart"></ul>
-        <p>Total: Rp <span id="total">0</span></p>
-
+    <section id="services" class="services">
+        <h2 class="section-title">Layanan Unggulan Kami</h2>
+        <div class="service-container">
+            <div class="service-box">
+                <i class="fas fa-cogs"></i>
+                <h3>Otomasi Industri</h3>
+                <p>Sistem kontrol cerdas untuk meningkatkan produktivitas pabrik.</p>
+            </div>
+            <div class="service-box">
+                <i class="fas fa-microchip"></i>
+                <h3>Desain Produk</h3>
+                <p>Pengembangan purwarupa dengan akurasi tinggi menggunakan CAD/CAM.</p>
+            </div>
+            <div class="service-box">
+                <h3>Konsultasi Teknis</h3>
+                <p>Analisis mendalam untuk optimasi alur kerja operasional.</p>
+            </div>
+        </div>
     </section>
 
-    <!-- KONTAK -->
-    <section id="kontak" class="page">
-        <h2>Kontak</h2>
-        <form id="contactForm">
-            <input type="text" placeholder="Nama" required>
-            <input type="email" placeholder="Email" required>
-            <textarea placeholder="Pesan" required></textarea>
-            <button type="submit">Kirim</button>
+    <section id="contact" class="contact">
+        <h2>Hubungi Kami</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="email" placeholder="Email Aktif" required>
+            <textarea placeholder="Pesan Anda..."></textarea>
+            <button type="submit" class="btn-main">Kirim Pesan</button>
         </form>
     </section>
 
-    <!-- LOGIN -->
-    <section id="login" class="page">
-        <h2>Login</h2>
-        <form id="loginForm">
-            <input type="text" id="username" placeholder="Username">
-            <input type="password" id="password" placeholder="Password">
-            <button type="submit">Login</button>
-        </form>
-    </section>
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Portal Anggota</h2>
+            <form>
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn-login-submit">Masuk</button>
+            </form>
+        </div>
+    </div>
 
-    <script src="script.js"></script>
+    <footer>
+        <p>&copy; 2026 TeknoUtama. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function openModal() { document.getElementById('loginModal').style.display = 'block'; }
+        function closeModal() { document.getElementById('loginModal').style.display = 'none'; }
+        window.onclick = function(event) {
+            let modal = document.getElementById('loginModal');
+            if (event.target == modal) { modal.style.display = 'none'; }
+        }
+    </script>
 </body>
-
 </html>
